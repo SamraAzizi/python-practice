@@ -9,4 +9,18 @@ class Solution:
                 diff[L] += 1
                 diff[R + 1] -= 1
         covered = [False] * n
-        
+        cur = 0
+        for i in range(n):
+            cur += diff[i]
+            covered[i] = cur > 0
+        ans = 0
+        i = 0
+        while i < n:
+            if covered[i]:
+                i += 1
+                continue
+            place = min(n - 1, i + 1)
+            ans += 1
+            right = min(n - 1, place + 1)
+            i = right + 1
+        return ans
